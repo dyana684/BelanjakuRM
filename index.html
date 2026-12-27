@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b35"><meta name="description" content="Aplikasi pengurusan bajet dan perbelanjaan bulanan luar talian.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<title>BelanjaKu RM</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#17233d;--muted:#748099;--navy:#101b35;--accent:#20b8a6;--line:#e7ecf3;--red:#e45d69;--gold:#f1b84b;--shadow:0 8px 28px #18284912}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}body.dark{--bg:#0b1222;--card:#141f34;--ink:#edf3ff;--muted:#9aa8c0;--line:#26334b;--navy:#080f1d;--shadow:0 8px 28px #0003}
+header{background:var(--navy);color:white;padding:22px 18px 26px;border-radius:0 0 26px 26px}header .top{display:flex;justify-content:space-between;align-items:center}header h1{font-size:21px;margin:0;font-weight:800}header p{margin:4px 0;color:#b9c5d9;font-size:13px}.month{border:1px solid #ffffff40;border-radius:12px;padding:8px;color:white;background:#ffffff12}
+main{max-width:760px;margin:auto;padding:16px 15px 100px}.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-5px}.hero{grid-column:1/-1;background:linear-gradient(120deg,#1a3156,#146e78);color:white;border-radius:20px;padding:18px;box-shadow:var(--shadow)}.hero small{color:#d3e8ed}.amount{font-size:30px;font-weight:850;letter-spacing:-1px;margin:5px 0 12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--shadow)}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:18px;margin-top:5px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 10px}.sectionhead h2{font-size:17px;margin:0}.link{border:0;background:none;color:var(--accent);font-weight:700}.progress{height:10px;background:#ffffff35;border-radius:20px;overflow:hidden;margin-top:7px}.progress span{display:block;height:100%;background:#65e0ce;border-radius:20px;width:0}.panel .progress{background:var(--line)}.panel .progress span{background:var(--accent)}
+.rowitem{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.rowitem:last-child{border:0}.bubble{width:40px;height:40px;border-radius:13px;background:#20b8a619;display:grid;place-items:center;font-size:19px}.grow{flex:1;min-width:0}.grow b{display:block}.grow small{color:var(--muted)}.money{font-weight:800;white-space:nowrap}.income{color:var(--accent)}.expense{color:var(--red)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}nav button{border:0;background:none;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center;min-width:60px}nav button span{font-size:20px}nav button.active{color:var(--accent);font-weight:800}.fab{position:fixed;right:max(20px,calc((100vw - 720px)/2));bottom:82px;width:58px;height:58px;border:0;border-radius:20px;background:var(--accent);color:#062d30;font-size:32px;box-shadow:0 8px 22px #20b8a655;z-index:6}
+.view{display:none}.view.active{display:block}.field{margin:13px 0}.field label{display:block;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--accent)}.biginput{font-size:28px!important;font-weight:800}.btn{border:0;border-radius:13px;padding:13px 16px;background:var(--accent);color:#062d30;font-weight:800;font-size:15px;width:100%}.btn.secondary{background:var(--line);color:var(--ink)}.btn.danger{background:#e45d691c;color:var(--red)}.toggleline{display:flex;justify-content:space-between;align-items:center;padding:12px 0}.chips{display:flex;gap:7px;overflow:auto;padding:2px 0 10px}.chip{white-space:nowrap;border:1px solid var(--line);border-radius:30px;padding:7px 12px;background:var(--card);color:var(--muted)}.chip.active{background:#20b8a61a;border-color:var(--accent);color:var(--accent);font-weight:800}.categorygrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.catbox{padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.catbox b{display:block;margin:5px 0}.empty{text-align:center;color:var(--muted);padding:24px 8px}.actions{display:flex;gap:8px}.actions button{border:0;border-radius:9px;padding:7px 10px;background:var(--line);color:var(--ink)}.actions .del{color:var(--red)}
+dialog{border:0;border-radius:22px;padding:20px;width:min(92vw,440px);background:var(--card);color:var(--ink);box-shadow:0 20px 70px #0005}dialog::backdrop{background:#07112499}.dialoghead{display:flex;justify-content:space-between;align-items:center}.dialoghead h2{margin:0;font-size:19px}.close{border:0;background:var(--line);color:var(--ink);border-radius:50%;width:32px;height:32px;font-size:18px}.typebar{display:grid;grid-template-columns:1fr 1fr;background:var(--line);padding:4px;border-radius:13px}.typebar button{border:0;background:none;padding:10px;border-radius:10px;color:var(--muted);font-weight:800}.typebar button.sel{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.notice{padding:11px 13px;border-radius:12px;background:#f1b84b20;color:var(--ink);font-size:13px;margin:10px 0}.settingrow{padding:14px 0;border-bottom:1px solid var(--line)}.settingrow:last-child{border:0}.settingrow small{color:var(--muted)}.settingrow input{max-width:140px;float:right;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+@media(min-width:650px){main{padding-top:24px}.summary{grid-template-columns:1.4fr 1fr 1fr}.hero{grid-column:auto;grid-row:span 1}.stats{display:contents}.stat{min-height:130px;display:flex;flex-direction:column;justify-content:center}}
+</style></head>
+<body>
+<header><div class="top"><div><h1>BelanjaKu <span style="color:#65e0ce">RM</span></h1><p>Urus wang, lebih tenang.</p></div><button class="month" id="monthLabel">Bulan ini ▾</button></div></header>
+<main>
+<section id="dashboard" class="view active">
+ <div class="summary">
+  <div class="hero"><small>Baki wang bulan ini</small><div class="amount" id="balance">RM 0.00</div><small id="budgetCaption">Daripada bajet RM 0.00</small><div class="progress"><span id="mainProgress"></span></div></div>
+  <div class="stats"><div class="stat"><small>Perbelanjaan</small><strong id="spent">RM 0.00</strong></div><div class="stat"><small>Pendapatan</small><strong id="earned" class="income">RM 0.00</strong></div></div>
+ </div>
+ <div id="alertArea"></div>
+ <div class="sectionhead"><h2>Perbelanjaan mengikut kategori</h2><button class="link" data-tab="reports">Lihat semua</button></div>
+ <div class="panel" id="categorySummary"></div>
+ <div class="sectionhead"><h2>Transaksi terkini</h2><button class="link" data-tab="history">Sejarah</button></div>
+ <div class="panel" id="recentList"></div>
+</section>
+<section id="history" class="view">
+ <div class="sectionhead"><h2>Sejarah transaksi</h2><span class="muted" id="historyCount"></span></div>
+ <div class="panel">
+  <div class="field"><label>Bulan</label><input type="month" id="historyMonth"></div>
+  <div class="chips" id="filterChips"></div><div id="historyList"></div>
+ </div>
+</section>
+<section id="reports" class="view">
+ <div class="sectionhead"><h2>Ringkasan bulanan</h2></div>
+ <div class="panel"><div class="field"><label>Pilih bulan</label><input type="month" id="reportMonth"></div><div id="reportSummary"></div></div>
+ <div class="sectionhead"><h2>Had bajet kategori</h2></div><div class="panel" id="categoryBudgets"></div>
+</section>
+<section id="settings" class="view">
+ <div class="sectionhead"><h2>Tetapan</h2></div>
+ <div class="panel">
+  <div class="settingrow"><b>Jumlah gaji bulanan (RM)</b><input id="salaryInput" type="number" min="0" step=".01"><small>Masukkan atau ubah jumlah gaji bersih bulanan anda.</small></div>
+  <div class="settingrow"><b>Had bajet perbelanjaan bulanan (RM)</b><input id="budgetInput" type="number" min="0" step=".01"><small>Amaran apabila perbelanjaan mencapai 80% dan 100% daripada had ini.</small></div>
+  <div class="settingrow"><b>Mod gelap</b><input id="darkToggle" type="checkbox" style="width:22px;height:22px"></div>
+  <div class="settingrow"><b>Mata wang</b><small>Ringgit Malaysia (RM)</small></div>
+  <button class="btn" id="saveBudget" style="margin-top:15px">Simpan tetapan</button>
+ </div>
+ <div class="sectionhead"><h2>Data & sandaran</h2></div>
+ <div class="panel">
+  <p class="muted">Data disimpan pada peranti ini sahaja. Eksport sandaran secara berkala.</p>
+  <button class="btn secondary" id="csvBtn">Eksport transaksi CSV</button>
+  <button class="btn secondary" id="backupBtn" style="margin-top:9px">Muat turun sandaran JSON</button>
+  <label class="btn secondary" style="display:block;text-align:center;margin-top:9px">Pulihkan sandaran JSON<input id="restoreFile" type="file" accept="application/json" hidden></label>
+  <p class="muted" style="font-size:12px">CSV boleh dibuka menggunakan Excel. Sandaran JSON menyimpan transaksi dan tetapan.</p>
+ </div>
+ <div class="sectionhead"><h2>Maklumat aplikasi</h2></div><div class="panel muted">BelanjaKu RM · Versi 1.0<br>Direka untuk kegunaan peribadi secara luar talian.</div>
+</section>
+</main>
+<button class="fab" id="addBtn" aria-label="Tambah transaksi">+</button>
+<nav><button class="active" data-tab="dashboard"><span>⌂</span>Utama</button><button data-tab="history"><span>⇄</span>Transaksi</button><button data-tab="reports"><span>▥</span>Laporan</button><button data-tab="settings"><span>⚙</span>Tetapan</button></nav>
+<dialog id="entryDialog">
+ <div class="dialoghead"><h2 id="dialogTitle">Tambah rekod</h2><button class="close" id="closeDialog">×</button></div>
+ <form id="entryForm">
+  <div class="typebar" style="margin-top:16px"><button type="button" class="sel" data-type="expense">Perbelanjaan</button><button type="button" data-type="income">Pendapatan</button></div>
+  <div class="field"><label>Jumlah (RM)</label><input class="biginput" id="amount" type="number" min=".01" step=".01" inputmode="decimal" placeholder="0.00" required></div>
+  <div class="field"><label>Kategori</label><select id="category" required></select></div>
+  <div class="field"><label>Tarikh</label><input id="date" type="date" required></div>
+  <div class="field"><label>Nota (pilihan)</label><input id="note" maxlength="100" placeholder="Contoh: Barang dapur"></div>
+  <div class="toggleline"><label for="recurring">Ulang setiap bulan</label><input id="recurring" type="checkbox"></div>
+  <p class="muted" style="font-size:12px">Rekod berulang ditandakan untuk rujukan; aplikasi tidak menggandakan transaksi secara automatik.</p>
+  <button class="btn" type="submit" id="submitEntry">Simpan rekod</button>
+  <button class="btn danger" type="button" id="deleteEntry" style="display:none;margin-top:8px">Padam rekod</button>
+ </form>
+</dialog>
+<script src="app.js"></script></body></html>
